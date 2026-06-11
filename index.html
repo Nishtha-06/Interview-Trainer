@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interview Trainer Agent</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f1a;
+      color: #ffffff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP NAVBAR */
+    .navbar {
+      background: #1a1a2e;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2a2a4a;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .navbar .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #0f62fe, #a56eff);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .navbar .logo-text {
+      font-size: 18px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #0f62fe, #a56eff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .navbar .badge {
+      background: #0f62fe22;
+      border: 1px solid #0f62fe;
+      color: #0f62fe;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* MAIN LAYOUT */
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* LEFT SIDEBAR */
+    .sidebar {
+      width: 260px;
+      background: #13131f;
+      border-right: 1px solid #2a2a4a;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sidebar h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #666;
+      margin-bottom: 8px;
+      padding-left: 8px;
+    }
+
+    .sidebar-btn {
+      background: transparent;
+      border: none;
+      color: #ccc;
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s;
+    }
+
+    .sidebar-btn:hover {
+      background: #1e1e35;
+      color: #fff;
+    }
+
+    .sidebar-btn.active {
+      background: #0f62fe22;
+      color: #0f62fe;
+      border: 1px solid #0f62fe44;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: #2a2a4a;
+      margin: 8px 0;
+    }
+
+    /* CHAT AREA */
+    .chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .chat-header {
+      padding: 16px 24px;
+      background: #13131f;
+      border-bottom: 1px solid #2a2a4a;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #42be65;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .chat-header-text h2 {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .chat-header-text p {
+      font-size: 12px;
+      color: #888;
+    }
+
+    /* IBM CHAT WIDGET AREA */
+    #root {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      width: 240px;
+      background: #13131f;
+      border-left: 1px solid #2a2a4a;
+      padding: 24px 16px;
+    }
+
+    .right-panel h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #666;
+      margin-bottom: 16px;
+    }
+
+    .tip-card {
+      background: #1a1a2e;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.5;
+    }
+
+    .tip-card span {
+      display: block;
+      font-size: 11px;
+      color: #0f62fe;
+      font-weight: 600;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .powered-by {
+      margin-top: auto;
+      padding: 16px;
+      text-align: center;
+      font-size: 11px;
+      color: #444;
+    }
+
+    .powered-by strong {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <div class="logo">
+      <div class="logo-icon">🎯</div>
+      <span class="logo-text">Interview Trainer Agent</span>
+    </div>
+    <div class="badge">Powered by IBM watsonx Orchestrate</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <h3>Quick Start</h3>
+      <button class="sidebar-btn active">📝 Generate Questions</button>
+      <button class="sidebar-btn">🎯 Mock Interview</button>
+      <button class="sidebar-btn">💬 Evaluate My Answer</button>
+      <button class="sidebar-btn">🔍 Resume Analysis</button>
+      <button class="sidebar-btn">📊 Progress Summary</button>
+      <div class="sidebar-divider"></div>
+      <h3>Session</h3>
+      <button class="sidebar-btn">🔄 New Session</button>
+      <button class="sidebar-btn">📁 Upload Resume</button>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="status-dot"></div>
+        <div class="chat-header-text">
+          <h2>Interview Trainer</h2>
+          <p>AI-powered · Resume-aware · IBM watsonx</p>
+        </div>
+      </div>
+      <div id="root"></div>
+    </div>
+
+    <!-- RIGHT TIPS PANEL -->
+    <div class="right-panel">
+      <h3>Interview Tips</h3>
+      <div class="tip-card">
+        <span>💡 STAR Format</span>
+        Structure answers as Situation → Task → Action → Result
+      </div>
+      <div class="tip-card">
+        <span>📌 Be Specific</span>
+        Use real numbers and project names from your resume
+      </div>
+      <div class="tip-card">
+        <span>⏱️ Time Yourself</span>
+        Aim for 90–120 seconds per answer
+      </div>
+      <div class="tip-card">
+        <span>🔁 Practice</span>
+        Repeat weak answers until you score 8+/10
+      </div>
+    </div>
+
+  </div>
+
+  <!-- IBM ORCHESTRATE EMBED -->
+  <!-- IBM ORCHESTRATE EMBED -->
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "a182e822e2e34385a9e10bedbb00ce44_fcd137c5-d45a-435f-bbee-bd9c12417c34",
+    hostURL: "https://au-syd.watson-orchestrate.cloud.ibm.com",
+    rootElementID: "root",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:au-syd:a/a182e822e2e34385a9e10bedbb00ce44:fcd137c5-d45a-435f-bbee-bd9c12417c34::",
+    chatOptions: {
+      agentId: "e17ca493-ec8a-4028-9e48-0d4fc0d1d040",
+      agentEnvironmentId: "fcb78b06-46d9-4a44-811e-1dc1beb43504",
+    }
+  };
+  setTimeout(function () {
+    const script = document.createElement('script');
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener('load', function () {
+      wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);
+</script>
+
+</body>
+</html>
